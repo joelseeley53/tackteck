@@ -14,4 +14,4 @@
 ## Remaining
 - [x] Apply the navy-and-gold redesign while retaining existing sections and copy
 - [x] Add the lazy-loaded decorative 3D network visual to the hero
-- [ ] Verify build and live preview after fixing broken markup
+- [x] Verify build and live preview after fixing broken markup; desktop and mobile hero render with no page errors
