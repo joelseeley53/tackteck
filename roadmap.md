@@ -15,3 +15,5 @@
 - [x] Apply the navy-and-gold redesign while retaining existing sections and copy
 - [x] Add the lazy-loaded decorative 3D network visual to the hero
 - [x] Verify build and live preview after fixing broken markup; desktop and mobile hero render with no page errors
+- [ ] Redesign the full TackTech page with a more expressive futuristic visual system while preserving its content and details
+- [ ] Verify desktop/mobile layout and the contact form after the redesign
