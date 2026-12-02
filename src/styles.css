@@ -4,13 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * TackTech design system.
- *
- * Brand tokens (Midnight Navy / Premium Gold / Pure White / Slate Grey) are
- * defined in :root and mapped to Tailwind utilities in @theme inline below.
- * Components must never hardcode colour values.
- */
+/* TackTech's signal-led visual system. Keep component colors semantic. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -39,49 +33,57 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* TackTech brand tokens */
-  --color-navy: var(--navy);
-  --color-navy-soft: var(--navy-soft);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-slate: var(--slate);
-  --color-on-navy: var(--on-navy);
-  --color-on-navy-muted: var(--on-navy-muted);
+  /* TackTech palette */
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-cobalt: var(--cobalt);
+  --color-acid: var(--acid);
+  --color-coral: var(--coral);
+  --color-on-ink: var(--on-ink);
+  --color-on-signal: var(--on-signal);
+  --color-line: var(--line);
   /* Typography */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.625rem;
-  /* Brand */
-  --navy: oklch(0.244 0.061 262.7); /* #101F3D Midnight Navy */
-  --navy-soft: oklch(0.297 0.074 264.6); /* lifted navy for cards on navy */
-  --gold: oklch(0.709 0.114 82.6); /* #C49A45 Premium Gold */
-  --gold-soft: oklch(0.785 0.102 82.6); /* hover / small-text gold */
-  --slate: oklch(0.544 0.035 265.1); /* #667085 Slate Grey */
-  --on-navy: oklch(1 0 0); /* Pure White */
-  --on-navy-muted: oklch(1 0 0 / 72%);
+  /* Ink, paper, cobalt, acid and coral create a clear signal palette. */
+  --ink: oklch(0.19 0.018 258);
+  --ink-raised: oklch(0.26 0.04 258);
+  --paper: oklch(0.985 0.004 250);
+  --surface: oklch(0.95 0.012 248);
+  --cobalt: oklch(0.49 0.21 260);
+  --acid: oklch(0.88 0.2 125);
+  --coral: oklch(0.72 0.18 35);
+  --on-ink: oklch(0.985 0.004 250);
+  --on-signal: oklch(0.985 0.004 250);
+  --line: oklch(0.84 0.018 250);
+  --muted-ink: oklch(0.51 0.028 257);
   /* shadcn semantic mapping */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.244 0.061 262.7);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.244 0.061 262.7);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.244 0.061 262.7);
-  --primary: oklch(0.244 0.061 262.7);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.965 0.008 262);
-  --secondary-foreground: oklch(0.244 0.061 262.7);
-  --muted: oklch(0.965 0.008 262);
-  --muted-foreground: oklch(0.544 0.035 265.1);
-  --accent: oklch(0.958 0.024 85); /* faint gold tint for hover states */
-  --accent-foreground: oklch(0.244 0.061 262.7);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--cobalt);
+  --primary-foreground: var(--paper);
+  --secondary: var(--acid);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--acid);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.918 0.011 262);
-  --input: oklch(0.885 0.012 262);
-  --ring: oklch(0.709 0.114 82.6);
+  --destructive-foreground: var(--paper);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--cobalt);
 }
 
 @layer base {
@@ -105,7 +107,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

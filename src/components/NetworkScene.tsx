@@ -44,7 +44,7 @@ function readColorToken(token: string) {
 
 function Network() {
   const group = useRef<Group>(null);
-  const colors = useMemo(() => ({ gold: readColorToken("--gold"), white: readColorToken("--on-navy") }), []);
+  const colors = useMemo(() => ({ cobalt: readColorToken("--cobalt"), acid: readColorToken("--acid"), ink: readColorToken("--ink") }), []);
 
   useFrame(({ clock }) => {
     if (group.current) group.current.rotation.y = Math.sin(clock.elapsedTime * 0.14) * 0.035;
@@ -61,14 +61,20 @@ function Network() {
         return (
           <mesh key={`${start}-${end}`} position={midpoint} quaternion={quaternion}>
             <cylinderGeometry args={[0.009, 0.009, direction.length(), 5]} />
-            <meshBasicMaterial color={colors.white} transparent opacity={0.2} />
+            <meshBasicMaterial color={colors.ink} transparent opacity={0.18} />
           </mesh>
         );
       })}
       {nodes.map((position, index) => (
         <mesh key={index} position={position}>
           <sphereGeometry args={[index % 4 === 0 ? 0.055 : 0.035, 12, 12]} />
-          <meshBasicMaterial color={index % 4 === 0 ? colors.gold : colors.white} transparent opacity={index % 4 === 0 ? 0.82 : 0.48} />
+          <meshBasicMaterial color={index % 4 === 0 ? colors.acid : colors.cobalt} transparent opacity={index % 4 === 0 ? 0.92 : 0.7} />
+        </mesh>
+      ))}
+      {nodes.filter((_, index) => index % 5 === 0).map((position, index) => (
+        <mesh key={`ring-${index}`} position={position} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.085, 0.004, 5, 28]} />
+          <meshBasicMaterial color={colors.acid} transparent opacity={0.72} />
         </mesh>
       ))}
     </group>
@@ -77,7 +83,7 @@ function Network() {
 
 export default function NetworkScene() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 opacity-60" aria-hidden="true">
+    <div className="pointer-events-none absolute right-[-10%] top-[8%] z-0 h-[82%] w-[78%] opacity-65 max-md:right-[-24%] max-md:top-[42%] max-md:h-[56%] max-md:w-[125%] max-md:opacity-35" aria-hidden="true">
       <Canvas camera={{ position: [0, 0, 8], fov: 42 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
         <Network />
       </Canvas>
