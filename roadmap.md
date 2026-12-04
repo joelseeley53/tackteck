@@ -17,3 +17,8 @@
 - [x] Verify build and live preview after fixing broken markup; desktop and mobile hero render with no page errors
 - [x] Restore the missing landing sections module and apply the uploaded light teal editorial brief
 - [x] Verify desktop/mobile layout and the contact form after the redesign
+
+## Process and typography update
+- [x] Keep the five process steps D-led and replace the old support/evolve copy with Drive wording
+- [x] Replace the site's previous typefaces with Space Grotesk, DM Sans and Space Mono
+- [x] Verify the process wording and new fonts in the live preview on desktop and mobile

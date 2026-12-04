@@ -115,7 +115,7 @@ export const process = {
     { number: "02", title: "Design", text: "Shape a practical solution around the team's work." },
     { number: "03", title: "Develop", text: "Build and test the system, site or platform." },
     { number: "04", title: "Deploy", text: "Launch the solution and help people adopt it." },
-    { number: "05", title: "Drive", text: "Support the team and improve the solution over time." },
+    { number: "05", title: "Drive", text: "Drive adoption and sustained impact across the organisation." },
   ],
   closing: "Practical, scalable and sustainable.",
 };
