@@ -11,24 +11,22 @@ import nawiriImage from "@/assets/portfolio/nawiri.png.asset.json";
 export const site = {
   name: "TackTech",
   tagline: "Technology with Purpose.",
-  centralMessage: "Technology with Purpose. Solutions that Move Organisations Forward.",
   phone: "+254 723 259 914",
   whatsappUrl: "https://wa.me/254723259914",
   location: "Kenya",
   // TODO: replace email with the real TackTech address before launch.
   email: "hello@tacktech.co.ke",
-  established: "Established 2025 · Kenya",
-  copyright: "© 2025 TackTech. All rights reserved.",
-  fiveTsLine: "Transformation | Technology | Trust | Tenacity | Trajectory.",
+  established: "Established 2025",
+  liveSystems: "3 live systems",
+  copyright: "© 2026 TackTech. All rights reserved.",
 };
 
 export type NavLink = { label: string; href: string };
 
 export const navLinks: NavLink[] = [
-  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Process", href: "#process" },
   { label: "Our Work", href: "#work" },
+  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,13 +35,9 @@ export const navLinks: NavLink[] = [
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  eyebrow: site.name,
-  headlineLead: "Technology with",
-  headlineAccent: "Purpose",
-  supporting:
-    "We design and build practical digital systems for organisations, businesses and institutions.",
-  primaryCta: { label: "Start a Conversation", href: "#contact" },
-  secondaryCta: { label: "See Our Work", href: "#work" },
+  supporting: "We build management systems, websites and digital platforms for churches, businesses and institutions across Kenya.",
+  primaryCta: { label: "Book a free consultation", href: "#contact" },
+  secondaryCta: { label: "See our work", href: "#work" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -51,15 +45,15 @@ export const hero = {
 /* ------------------------------------------------------------------ */
 
 export const problem = {
-  lead: "Organisations lose time to inefficient processes, administrative complexity, communication gaps, poor information management and limited digital infrastructure.",
+  lead: "Most organisations run on scattered files and manual work.",
+  supporting: "That costs time, accuracy and visibility. We replace it with systems your team will actually use.",
   points: [
-    { icon: Clock, title: "Inefficient processes", text: "Manual, repetitive work slows teams down and invites error." },
-    { icon: ClipboardList, title: "Administrative complexity", text: "Records, approvals and reporting become harder to manage as an organisation grows." },
-    { icon: MessageSquare, title: "Communication gaps", text: "Leadership, staff and departments end up working from different information." },
-    { icon: Archive, title: "Poor information management", text: "Important data sits in scattered files that nobody can find or trust." },
-    { icon: Network, title: "Limited digital infrastructure", text: "Missing systems hold back day-to-day operations and future growth." },
+    { icon: Clock, title: "Manual processes", text: "Repeated manual work slows teams down." },
+    { icon: ClipboardList, title: "Admin overload", text: "Growing records and tasks are hard to manage." },
+    { icon: MessageSquare, title: "Communication gaps", text: "Teams work from different information." },
+    { icon: Archive, title: "Scattered records", text: "Important information is difficult to find." },
+    { icon: Network, title: "Limited digital infrastructure", text: "Missing tools make daily work harder." },
   ],
-  closing: "We don’t just introduce technology. We create solutions with purpose.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -71,50 +65,42 @@ export type Service = { icon: LucideIcon; title: string; description: string; bu
 export const services: Service[] = [
   {
     icon: Code2,
-    title: "Custom Software & System Development",
-    description: "We design and build digital systems around specific organisational needs.",
+    title: "Custom Software & Systems",
+    description: "Management systems designed around the way your organisation works.",
     bullets: [
-      "Institutional and business management systems",
-      "Membership and database management",
-      "Attendance and reporting",
+      "Management systems",
       "Workflow automation",
-      "Custom dashboards",
+      "Dashboards",
     ],
   },
   {
     icon: Church,
     title: "Church & Institutional Technology",
-    description: "Digital tools that help churches and institutions run their operations more effectively.",
+    description: "Digital tools that help churches and institutions manage everyday work.",
     bullets: [
-      "Church management systems",
-      "Membership and leadership management",
-      "Attendance and departmental tracking",
-      "Giving and financial administration",
+      "Membership and attendance",
+      "Giving and finance",
       "Events and communication",
     ],
   },
   {
     icon: Globe,
-    title: "Website Development & Digital Presence",
-    description: "A professional, effective online presence for businesses and organisations.",
+    title: "Websites & Digital Presence",
+    description: "Clear, professional digital experiences for organisations and businesses.",
     bullets: [
       "Corporate websites",
       "Landing pages",
-      "Portals and online platforms",
-      "Responsive design",
-      "Maintenance and updates",
+      "Portals",
     ],
   },
   {
     icon: Compass,
-    title: "Technology Consultancy & Digital Transformation",
-    description: "We help organisations find technology gaps and fix them in practical ways.",
+    title: "Consultancy & Digital Transformation",
+    description: "Practical guidance to identify gaps and make technology work better.",
     bullets: [
       "Needs assessment",
-      "Process improvement",
       "System integration",
-      "Automation",
-      "Technology strategy and implementation support",
+      "Technology strategy",
     ],
   },
 ];
@@ -125,11 +111,11 @@ export const services: Service[] = [
 
 export const process = {
   steps: [
-    { number: "01", title: "Discover", text: "We understand the organisation, its structure, challenges and objectives." },
-    { number: "02", title: "Design", text: "We develop a solution tailored to its specific needs." },
-    { number: "03", title: "Develop", text: "We build, configure and implement the solution." },
-    { number: "04", title: "Deploy", text: "We introduce the solution, support implementation and help users adopt it." },
-    { number: "05", title: "Support & Evolve", text: "Ongoing technical support, maintenance and improvement." },
+    { number: "01", title: "Discover", text: "Understand the organisation, its needs and the challenge." },
+    { number: "02", title: "Design", text: "Shape a practical solution around the team's work." },
+    { number: "03", title: "Develop", text: "Build and test the system, site or platform." },
+    { number: "04", title: "Deploy", text: "Launch the solution and help people adopt it." },
+    { number: "05", title: "Drive", text: "Support the team and improve the solution over time." },
   ],
   closing: "Practical, scalable and sustainable.",
 };
@@ -143,52 +129,41 @@ export type WorkItem = {
   tag: string;
   image: string;
   imageAlt: string;
-  description: string;
-  features: string[];
+  problem: string;
+  solution: string;
+  outcome: string;
 };
 
 export const work = {
-  title: "Our Work",
-  subtitle: "Real systems, in daily use.",
+  title: "Real systems, in daily use.",
+  subtitle: "",
   items: [
     {
       name: "Radiance",
       tag: "Church & Organisational Management",
       image: radianceImage.url,
       imageAlt: "Radiance management system screenshot",
-      description: "A management system that gives leadership a live view of the organisation.",
-      features: [
-        "Member and department tracking",
-        "Service attendance records",
-        "Weekly rota and ministry schedule",
-        "Challenges reported across departments",
-        "Role-based access",
-      ],
+      problem: "Leadership needed a live view of a growing organisation.",
+      solution: "A church and organisational management system.",
+      outcome: "Tracks members, departments, attendance, rotas and reported challenges with role-based access.",
     },
     {
       name: "MIT System",
       tag: "Institutional Management",
       image: mitSystemImage.url,
       imageAlt: "MIT System management platform screenshot",
-      description: "A management system for a ministry training institute, covering the student journey from enrolment to alumni.",
-      features: [
-        "Student records",
-        "Topics and academic hours",
-        "Attendance",
-        "Exams and assignments",
-        "Fees",
-        "Alumni",
-        "Reports",
-        "Activity log",
-      ],
+      problem: "The institute needed one place to manage each student's journey.",
+      solution: "A ministry training institute system from enrolment to alumni.",
+      outcome: "Brings records, attendance, exams, fees, reports and an activity log together.",
     },
     {
       name: "Nawiri",
       tag: "Brand Website & E-commerce",
       image: nawiriImage.url,
       imageAlt: "Nawiri Skin Care online storefront screenshot",
-      description: "An online storefront for a handmade skincare brand in Mombasa, built to showcase the products and drive sales.",
-      features: ["Mobile-first storefront", "Product showcase", "Shopping cart", "Brand-led design"],
+      problem: "The Mombasa skincare brand needed a simple way to sell online.",
+      solution: "A mobile-first storefront with a product showcase and shopping cart.",
+      outcome: "Gives Nawiri a clear, brand-led online shop for its skincare products.",
     },
   ] satisfies WorkItem[],
 };
@@ -200,12 +175,12 @@ export const work = {
 export type WhyItem = { icon: LucideIcon; title: string; text: string };
 
 export const whyItems: WhyItem[] = [
-  { icon: Target, title: "Purpose-driven innovation", text: "We build technology to solve actual problems, not add complexity." },
-  { icon: Puzzle, title: "Tailored solutions", text: "Every organisation is different, and its systems should reflect that." },
-  { icon: Wrench, title: "Practical implementation", text: "We focus on solutions people can adopt and use." },
-  { icon: Handshake, title: "Reliable partnerships", text: "We value trust, accountability and long-term relationships." },
-  { icon: TrendingUp, title: "Continuous improvement", text: "Technology must evolve alongside the organisations it serves." },
-  { icon: Scaling, title: "Scalable thinking", text: "We build with future growth in mind." },
+  { icon: Target, title: "Purpose-driven", text: "We build technology to solve real organisational problems." },
+  { icon: Puzzle, title: "Tailored", text: "Solutions are shaped around the people who use them." },
+  { icon: Wrench, title: "Practical", text: "We focus on tools teams can adopt and use." },
+  { icon: Handshake, title: "Reliable", text: "We value trust, accountability and lasting relationships." },
+  { icon: TrendingUp, title: "Continuously improving", text: "We help systems evolve with the organisation." },
+  { icon: Scaling, title: "Built to scale", text: "We plan for the needs of a growing organisation." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -216,59 +191,36 @@ export type Market = { icon: LucideIcon; label: string };
 
 export const markets: Market[] = [
   { icon: Church, label: "Churches and faith-based organisations" },
-  { icon: Store, label: "Small and medium-sized enterprises" },
-  { icon: Building2, label: "Corporate businesses" },
-  { icon: GraduationCap, label: "Educational institutions" },
-  { icon: HeartHandshake, label: "Non-governmental organisations" },
-  { icon: Users, label: "Community-based organisations" },
-  { icon: Landmark, label: "Professional institutions" },
-  { icon: Sprout, label: "Entrepreneurs and growing businesses" },
+  { icon: Store, label: "SMEs" },
+  { icon: Building2, label: "Corporates" },
+  { icon: GraduationCap, label: "Schools and institutions" },
+  { icon: HeartHandshake, label: "NGOs" },
+  { icon: Users, label: "Community organisations" },
+  { icon: Landmark, label: "Professional bodies" },
+  { icon: Sprout, label: "Entrepreneurs" },
 ];
-
-export const whoWeServeClosing = "Every organisation deserves technology that helps it operate better.";
 
 /* ------------------------------------------------------------------ */
 /* The Five Ts                                                          */
 /* ------------------------------------------------------------------ */
 
 export const fiveTs = [
-  { word: "Transformation", text: "Turning challenges into opportunities for growth and progress." },
-  { word: "Technology", text: "Innovation applied to practical, intelligent solutions." },
-  { word: "Trust", text: "Reliability, integrity and delivering on our promises." },
-  { word: "Tenacity", text: "Determined, resilient and committed to finding solutions." },
-  { word: "Trajectory", text: "Purposeful direction and sustainable growth." },
+  { word: "Transformation" },
+  { word: "Technology" },
+  { word: "Trust" },
+  { word: "Tenacity" },
+  { word: "Trajectory" },
 ];
-
-/* ------------------------------------------------------------------ */
-/* About                                                                */
-/* ------------------------------------------------------------------ */
-
-export const about = {
-  established: site.established,
-  vision:
-    "To become a leading technology and innovation company, transforming how organisations, businesses and institutions operate through intelligent digital solutions.",
-  mission:
-    "To identify challenges, develop innovative technology solutions and empower organisations, businesses and institutions to achieve greater efficiency, growth and impact.",
-};
-
-/* ------------------------------------------------------------------ */
-/* Closing CTA                                                          */
-/* ------------------------------------------------------------------ */
-
-export const closingCta = {
-  headline: "Let’s identify challenges, engineer solutions and move organisations forward.",
-  button: { label: "Start a Conversation", href: "#contact" },
-};
 
 /* ------------------------------------------------------------------ */
 /* Contact                                                              */
 /* ------------------------------------------------------------------ */
 
 export const contact = {
-  title: "Contact",
-  subtitle: "Tell us what you need, and we’ll show you how we’d approach it.",
+  title: "Tell us what you're trying to fix.",
+  subtitle: "Tell us what you need and we'll show you how we'd approach it.",
   orgTypePlaceholder: "Select your organisation type",
-  submitLabel: "Send Message",
+  submitLabel: "Send message",
   successTitle: "Message received",
   successText: "Thank you for reaching out. We’ll get back to you shortly.",
   whatsappLabel: "Chat on WhatsApp",

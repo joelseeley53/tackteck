@@ -2,14 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import ogImage from "@/assets/og-tacktech.jpg.asset.json";
 import {
-  About,
-  CtaBand,
   Contact,
-  FiveTs,
   Footer,
   Hero,
   Navbar,
   Problem,
+  ProofStrip,
   Process,
   Services,
   WhoWeServe,
@@ -49,15 +47,13 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <ProofStrip />
         <Problem />
         <Services />
-        <Process />
         <Work />
+        <Process />
         <WhyTackTech />
         <WhoWeServe />
-        <FiveTs />
-        <About />
-        <CtaBand />
         <Contact />
       </main>
       <Footer />

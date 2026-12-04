@@ -4,8 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* TackTech's signal-led visual system. Keep component colors semantic. */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -33,57 +31,45 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* TackTech palette */
-  --color-ink: var(--ink);
-  --color-ink-raised: var(--ink-raised);
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-cobalt: var(--cobalt);
-  --color-acid: var(--acid);
-  --color-coral: var(--coral);
-  --color-on-ink: var(--on-ink);
-  --color-on-signal: var(--on-signal);
+  --color-navy: var(--navy);
+  --color-mist: var(--mist);
+  --color-teal: var(--teal);
+  --color-slate: var(--slate);
+  --color-gold: var(--gold);
   --color-line: var(--line);
-  /* Typography */
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Ink, paper, cobalt, acid and coral create a clear signal palette. */
-  --ink: oklch(0.19 0.018 258);
-  --ink-raised: oklch(0.26 0.04 258);
-  --paper: oklch(0.985 0.004 250);
-  --surface: oklch(0.95 0.012 248);
-  --cobalt: oklch(0.49 0.21 260);
-  --acid: oklch(0.88 0.2 125);
-  --coral: oklch(0.72 0.18 35);
-  --on-ink: oklch(0.985 0.004 250);
-  --on-signal: oklch(0.985 0.004 250);
-  --line: oklch(0.84 0.018 250);
-  --muted-ink: oklch(0.51 0.028 257);
-  /* shadcn semantic mapping */
+  --radius: 0.75rem;
+  --paper: #ffffff;
+  --mist: #eef4f7;
+  --navy: #101f3d;
+  --teal: #0e7c86;
+  --slate: #667085;
+  --gold: #c49a45;
+  --line: #d7e1e6;
   --background: var(--paper);
-  --foreground: var(--ink);
+  --foreground: var(--navy);
   --card: var(--paper);
-  --card-foreground: var(--ink);
+  --card-foreground: var(--navy);
   --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--cobalt);
+  --popover-foreground: var(--navy);
+  --primary: var(--teal);
   --primary-foreground: var(--paper);
-  --secondary: var(--acid);
-  --secondary-foreground: var(--ink);
-  --muted: var(--surface);
-  --muted-foreground: var(--muted-ink);
-  --accent: var(--acid);
-  --accent-foreground: var(--ink);
-  --destructive: oklch(0.577 0.245 27.325);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--navy);
+  --muted: var(--mist);
+  --muted-foreground: var(--slate);
+  --accent: var(--mist);
+  --accent-foreground: var(--navy);
+  --destructive: #b42318;
   --destructive-foreground: var(--paper);
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--cobalt);
+  --ring: var(--teal);
 }
 
 @layer base {
@@ -101,14 +87,13 @@
     font-family: var(--font-sans);
   }
 
-  /* Anchored sections clear the sticky navbar */
   section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
   }
 }
 
