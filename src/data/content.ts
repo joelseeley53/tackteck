@@ -35,7 +35,7 @@ export const navLinks: NavLink[] = [
 /* ------------------------------------------------------------------ */
 
 export const hero = {
-  supporting: "We build management systems, websites and digital platforms for churches, businesses and institutions across Kenya.",
+  supporting: "We build management systems, websites and digital platforms to simplify daily work for churches, businesses and institutions across Kenya.",
   primaryCta: { label: "Book a free consultation", href: "#contact" },
   secondaryCta: { label: "See our work", href: "#work" },
 };
